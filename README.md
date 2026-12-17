@@ -1,39 +1,182 @@
-# Design Lens
+<h1 align="center">Design Lens</h1>
 
-Design Lens helps developers give AI coding tools a visual brief. Explore design studies of Linear, Stripe, Supabase, and Notion, then choose the typography, spacing, components, and interactions that fit your project.
+<p align="center"><strong>Give your AI coding assistant a design direction.</strong><br>
+Explore four design systems, try their interactions, and take a working reference into your project.</p>
 
-**Website** &nbsp; ____________________ <!-- Replace the underline with the live website link. -->
+<p align="center">
+  <a href="#how-to-use-design-lens"><strong>How to use</strong></a> &nbsp; · &nbsp;
+  <a href="#guided-project">Guided project</a> &nbsp; · &nbsp;
+  <a href="#ai-studio">AI Studio</a> &nbsp; · &nbsp;
+  <a href="#gallery">Gallery</a> &nbsp; · &nbsp;
+  <a href="#licensing">Licensing</a>
+</p>
 
-![Design Lens home page with four design systems, the UI library, and the AI workflow](images/home.png)
+<p align="center"><strong>Website</strong> &nbsp; ____________________</p>
+<!-- Replace the underline with the website link when it is ready. -->
 
-[Design systems](#design-systems) · [Components](#components) · [Motion](#motion) · [AI Studio](#ai-studio)
+![Design Lens home page showing Linear, Stripe, Supabase, and Notion alongside the component, motion, and icon libraries](images/home.png)
 
-## Design systems
+## How to use Design Lens
 
-Open a system to see how its design decisions work together. The Linear study pairs a colour palette and type scale with a cycle chart, issue list, and release checklist.
+A shop owner opens a dashboard on Monday morning. Can they see how much came in this week and which payments failed? A request for a “beautiful dashboard” leaves both decisions to the AI. **Your brief sets the priorities. The design system supplies the type sizes, spacing, colours, and interaction patterns.**
 
-![Linear study showing interface examples, colour swatches, typography, and spacing](images/linear.png)
+1. **Choose a reference.** Open **Systems** and pick a product that solves a similar problem. Try Stripe for payments. Its tables show how to align amounts and statuses so readers can scan them together.
+2. **Download and unzip.** Select **Download package** on the system card. Read `DESIGN.md` for the design direction and `tokens.json` for the exact colours, sizes, and spacing.
+3. **Share the reference.** Give your coding assistant access to the extracted folder. If it only accepts attachments, send those two files and the closest example from the package.
+4. **Describe the task.** Expand a prompt below, copy it into the same conversation, and adapt it to your product. Keep the package attached as you move from a single component to a complete screen.
 
-## Components
+> [!TIP]
+> Want to combine two systems first? Start in [AI Studio](#ai-studio), then use the merged package for the steps below.
 
-Browse by brand or task. The gallery puts a Linear cycle overview, a Stripe revenue chart, and a Notion document browser side by side so you can compare how each one presents information.
+## Guided project
 
-![Component gallery with filters and previews of charts, documents, tables, and menus](images/components.png)
+**Build a payments dashboard for a shop owner.** Start with a row, turn it into a screen, then add a details panel. Each step includes the original prompt from the website’s Docs.
 
-## Motion
+| Step | What the shop owner needs | What to build |
+| :--- | :--- | :--- |
+| [01 · Component](#create-a-component) | Did the payment go through? | A status row with a **Review** action |
+| [02 · Dashboard](#build-a-dashboard) | How much came in this week? | A weekly total and a filterable list |
+| [03 · Motion](#create-motion) | Can I check a payment without losing my place? | A drawer that opens over a stationary list |
 
-Play an interaction at half speed to study the transition, then open it to adjust the timing and easing. Examples range from a progress indicator to a virtual card flip.
+### Create a component
 
-![Motion library with playback speeds and previews of a progress ring, card flip, and schema canvas](images/motion.png)
+Browse **Components** and try the controls on a list or table that's easy to scan. If a status change catches your eye, look for a similar transition in **Motion**. Share the example with your assistant and explain what needs to change.
+
+<details>
+<summary><strong>Copy prompt · Payment status row</strong></summary>
+
+```text
+Build a reusable payment status row for a shop owner who needs to spot failed
+payments quickly. Read DESIGN.md and tokens.json in the attached Design Lens
+package. Find the closest list or table example and reuse its spacing, type
+scale, colors and focus style. Keep the rest of my app unchanged.
+
+Show a customer name, date, amount and status. Align amounts on the right.
+Give failed payments a text label and a “Review” button that opens the payment
+details. Let the parent screen supply the data and the review action.
+
+Show three examples side by side in a test page or stacked on phones. Include
+a long customer name, a pending payment and a failed payment. At 320px wide,
+let the name wrap while keeping the amount readable. Check keyboard focus and
+make sure status is clear without color.
+```
+
+</details>
+
+**Try it yourself.** At 320 px wide, a long name should wrap while the amount stays readable. Tab to **Review** and check that you can identify a failed payment without relying on colour.
+
+**Adapt the brief.** Name the person, the action, and one difficult case. For a file uploader, ask for a way to retry one failed upload while keeping the other files intact.
+
+### Build a dashboard
+
+Decide what the user should learn in five seconds. Put the weekly total first, keep failed payments one click away, and reuse the row and the same design package.
+
+<details>
+<summary><strong>Copy prompt · Responsive payments dashboard</strong></summary>
+
+```text
+Build a responsive payments dashboard for a shop owner. They need to know how
+much came in this week and which payments need attention. Read DESIGN.md and
+tokens.json in the attached Design Lens package. Use its typography, spacing,
+surfaces and controls throughout. Reuse my payment status row if it exists.
+
+Lead with this week’s collected amount and the change from last week. Put a
+filterable payments list directly below. Include a “Failed” filter with a
+count and a “Review” action that opens payment details. Keep the list visible
+on the first screen. Leave out charts and summary cards that repeat the same
+numbers.
+
+Use realistic fictional payments. Calculate totals from successful payments
+and make the date range and filters work. Include loading, empty, error and
+no-match states with useful next steps.
+
+On phones, stack the controls and keep the amount and status visible. Test the
+filters and details view with a keyboard. Check that the displayed totals
+match the data, then show me the desktop and mobile layouts.
+```
+
+</details>
+
+**Try it yourself.** Filter by **Failed**, open a payment, then return to the list. Is the filter still active? If a chart pushes the list out of view, move it below the list. Make one change at a time and repeat the task.
+
+### Create motion
+
+Keep the selected row in view while the details panel slides in. The movement helps the reader follow the new panel without losing their place.
+
+1. Open **Motion** and preview **Dashboard Order drawer**. For another project, find an example that moves the same kind of element.
+2. In the extracted Stripe package, find the entry in `animations.md`. Check `motion-tokens.json` for the duration, easing, and path to the stylesheet.
+3. Share your panel code, `motion-tokens.json`, and `examples/dashboard-order-drawer.css` with the assistant. To adapt the prompt, change the trigger, the moving element, and its starting position.
+
+<details>
+<summary><strong>Copy prompt · Payment details drawer</strong></summary>
+
+```text
+When a shop owner selects “Review” on a failed payment, animate the payment
+details panel into view. Use Dashboard Order drawer from the attached Stripe
+package as the reference. Read motion-tokens.json and
+examples/dashboard-order-drawer.css.
+
+Create a new animation for this panel. Keep the reference’s duration and
+easing. On desktop, fade in and slide 32px from the right. On phones, fade in
+and slide 16px up from below. Keep the payment list still. Play the animation
+once when the panel opens, even if the payment data updates while it’s open.
+
+Show the panel immediately when reduced motion is enabled. Keep the original
+package files unchanged. Show me how to trigger and test the animation on
+desktop and mobile.
+```
+
+</details>
+
+**Try it yourself.** Open the panel twice. It should animate once per opening and stay still when data refreshes. Enable reduced motion in your device settings and open it again. The details should appear immediately.
 
 ## AI Studio
 
-Bring two design systems into Studio and describe what you want to keep from each. For example, a dashboard brief might read like this.
+Combine two systems when you want specific qualities from each. For the payments example, keep Linear’s compact rows and use Stripe’s colour palette.
 
-> Use Linear’s compact layout for the issue list. Borrow Stripe’s chart colours for the weekly trend and keep the rest of the dashboard neutral.
+| Design decision | Source |
+| :--- | :--- |
+| Layout, typography, and components | Linear |
+| Palette and accent colour | Stripe |
+| Quick status transitions | Linear |
 
-![AI Studio with a prompt field and design package upload controls](images/ai-studio.png)
+1. Open **AI Studio** at the top right. The shortcut is <kbd>⌘</kbd> + <kbd>K</kbd> on Mac or <kbd>Ctrl</kbd> + <kbd>K</kbd> on Windows.
+2. Choose **Upload** in the chat box. Pick two systems from the library or upload their Design Lens ZIPs, then select **Add systems**.
+3. Describe what to take from each system in the chat box and select **Merge systems**.
+
+<details>
+<summary><strong>Copy prompt · Merge Linear and Stripe in AI Studio</strong></summary>
+
+```text
+Use Linear for the layout, typography and components. Use Stripe for the color
+palette and accent. Keep Linear’s quick animations for status changes. Keep
+amounts aligned and show failed payments with a text label and a review
+action.
+```
+
+</details>
+
+4. Review the preview and adjust which system supplies each part. Studio uses on-device AI when available and a rules-based draft otherwise.
+5. Select **Download package**, unzip it, and share the folder with your coding assistant. Continue with the [component](#create-a-component) or [dashboard](#build-a-dashboard) prompt.
+
+> [!NOTE]
+> To handpick individual components, motion examples, and icons, add them as you browse. Open the **Package editor** in AI Studio to review your selection.
+
+## Gallery
+
+Select a preview to see the full screenshot.
+
+| [Design systems](images/linear.png) | [Components](images/components.png) |
+| :--- | :--- |
+| [![Linear study with typography, a palette, and interface examples](images/linear.png)](images/linear.png) | [![Gallery of dashboard, chart, and table components](images/components.png)](images/components.png) |
+| **[Motion](images/motion.png)** | **[AI Studio](images/ai-studio.png)** |
+| [![Motion examples with playback speeds and a card flip](images/motion.png)](images/motion.png) | [![AI Studio workspace for combining two systems](images/ai-studio.png)](images/ai-studio.png) |
+
+## Licensing
+
+Design Lens presents independent design studies. Review `LICENSE.md` in your downloaded package, use your own brand assets, and retain the included attribution when using Lucide icons.
 
 ---
 
-This repository is a visual showcase. It contains screenshots and documentation only. The design studies are independent references, unaffiliated with the featured brands.
+<p align="center">This repository contains the showcase and field guide only. Design packages are available through the website.<br><br>
+<a href="#design-lens">Back to top ↑</a></p>
