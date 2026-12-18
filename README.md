@@ -12,7 +12,7 @@ Explore four design systems, try their interactions, and take a working referenc
   <a href="#licensing">Licensing</a>
 </p>
 
-<p align="center"><strong>Website</strong> &nbsp; ____________________</p>
+<p align="center"><strong>Website</strong> &nbsp; https://design-lens-ten.vercel.app/</p>
 <!-- Replace the underline with the website link when it is ready. -->
 
 ![Design Lens home page showing Linear, Stripe, Supabase, and Notion alongside the component, motion, and icon libraries](images/home.png)
