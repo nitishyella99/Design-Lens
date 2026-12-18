@@ -4,6 +4,7 @@
 Explore four design systems, try their interactions, and take a working reference into your project.</p>
 
 <p align="center">
+  <a href="#project-walkthrough"><strong>Project walkthrough</strong></a> &nbsp; · &nbsp;
   <a href="#how-to-use-design-lens"><strong>How to use</strong></a> &nbsp; · &nbsp;
   <a href="#guided-project">Guided project</a> &nbsp; · &nbsp;
   <a href="#ai-studio">AI Studio</a> &nbsp; · &nbsp;
@@ -15,6 +16,41 @@ Explore four design systems, try their interactions, and take a working referenc
 <!-- Replace the underline with the website link when it is ready. -->
 
 ![Design Lens home page showing Linear, Stripe, Supabase, and Notion alongside the component, motion, and icon libraries](images/home.png)
+
+## Project walkthrough
+
+**How do you know a UI example will still work after you download it?** Design Lens lets you try a component, change an interaction, and open the result outside the gallery. The examples below follow that path from preview to export.
+
+| 4 design systems | 204 components | 55 motion examples | 286 icons |
+| :---: | :---: | :---: | :---: |
+| [Compare foundations](images/linear.png) | [Inspect a component](images/cycle.png) | [Preview transitions](images/motion.png) | [Explore icons](images/icons.png) |
+
+### From preview to standalone component
+
+Open **Cycle Overview** to inspect the chart, switch states, and see the data behind the percentage. **Download ZIP** gives you an individual example. **Add to package** keeps it with the other references you select.
+
+[![Cycle Overview component inspector showing a segmented progress chart, state selector, and two export options](images/cycle.png)](images/cycle.png)
+
+For a hands-on test, download **Issue Triage** and open the extracted `index.html` in a browser. Select **Accept** to advance to the next issue, then **Undo** to restore the original. This checks that the exported component retains its behaviour outside Design Lens.
+
+### One icon at several sizes
+
+In **Icons**, choose **Linear → Issue**. Compare the 14 px and 32 px previews, adjust the stroke, then switch between light and dark backgrounds. You can take a single icon into your package or download the collection as SVG files.
+
+[![Issue icon selected in the Linear collection, with size, stroke width, colour, and background controls](images/icons.png)](images/icons.png)
+
+### Engineering and verification
+
+The interface uses **React** and **Vite**. The browser assembles ZIP downloads with **fflate**. **Playwright** checks both the interface and the files it produces in Chrome.
+
+| What was tested | Result |
+| :--- | :--- |
+| Component exports | The standalone Issue Triage example handled Accept and Undo. Searching for “issue” in the exported Command Menu returned two choices. |
+| Motion settings | Changing Status Popover Entrance to 440 ms produced a downloaded stylesheet and a running preview with the same duration. |
+| Icon packages | ZIP checks counted 54 Linear icons and 36 each for Stripe, Notion, and Supabase. The exported SVGs inherit their colour from the surrounding UI. |
+| Responsive layout | The Stripe icon page fit without horizontal scrolling at 320, 390, 768, 1024, and 1440 px. The motion preview opened, played, and closed at 390 px. |
+
+These checks cover the workflows above in Chrome. Cross-browser behaviour and screen reader support still need separate testing.
 
 ## How to use Design Lens
 
